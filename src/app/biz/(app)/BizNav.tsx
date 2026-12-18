@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import {
-  BarChart3, CreditCard, Gift, LayoutDashboard, LogOut, Mail, Menu, QrCode, Settings, UserCog, Users, X,
+  BarChart3, CreditCard, ShieldCheck, Gift, LayoutDashboard, LogOut, Mail, Menu, QrCode, Settings, UserCog, Users, X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { switchBusiness } from './actions'
@@ -15,6 +15,7 @@ interface Props {
   role: string
   email: string
   trialDaysLeft: number | null
+  platformAdmin?: boolean
   switchable: { id: string; name: string }[]
   show: Record<'contacts' | 'campaigns' | 'marketing' | 'team' | 'billing' | 'settings' | 'newBusiness', boolean>
 }
@@ -83,6 +84,11 @@ export default function BizNav(p: Props) {
           </Link>
         )}
       </nav>
+      {p.platformAdmin && (
+        <Link href="/admin" className="mb-2 flex items-center gap-3 rounded-xl bg-gray-900 px-3 py-2.5 text-sm font-medium text-white hover:bg-gray-800">
+          <ShieldCheck className="h-4 w-4 text-amber-400" /> Platform admin
+        </Link>
+      )}
       <div className="border-t border-gray-100 pt-3">
         <div className="truncate px-3 pb-2 text-xs text-gray-400">{p.email}</div>
         <form action="/auth/signout" method="post">

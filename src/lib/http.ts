@@ -27,6 +27,13 @@ export function friendlyDbError(err: { message?: string; code?: string; hint?: s
     fishbowl_version_changed: 'This form was just updated. Please reload and try again.',
     contact_required: 'Please enter an email or phone number.',
     phone_required: 'Please enter a phone number.',
+    user_not_found: 'No account exists with that email. Ask them to sign up first.',
+    last_admin: 'You cannot remove the last platform admin.',
+    not_an_admin: 'That person is not a platform admin.',
+    business_not_found: 'Business not found.',
+    reason_required: 'Enter a reason.',
+    invalid_plan: 'Choose a valid plan.',
+    invalid_status: 'Choose a valid status.',
   }
   for (const k of Object.keys(known)) if (m.includes(k)) return known[k]
   return 'Something went wrong. Please try again.'

@@ -23,6 +23,8 @@ export interface Business {
   trial_ends_at: string | null
   stripe_customer_id: string | null
   stripe_subscription_id: string | null
+  suspended_at: string | null
+  suspended_reason: string | null
 }
 
 export interface Membership {

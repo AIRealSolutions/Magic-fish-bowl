@@ -97,6 +97,34 @@ In single mode `/` goes straight to the newest published fishbowl (or to `/biz` 
 
 ---
 
+## Platform admin console (`/admin`)
+
+Platform admins can see every business on the installation (plan, status, team,
+custom domains, counts) and can change a plan, suspend or unsuspend a business,
+and add or remove other admins. Every action is written to the audit log and
+shown under **Admin → Activity**. Suspension notices also appear in that business's own audit log.
+
+Admins **cannot** see any business's customer records (contacts, sign-ups, consent
+or message content); the console shows counts only.
+
+**Make the first admin.** Sign up in the app, then run this in the Supabase SQL editor:
+
+```sql
+insert into mfb.platform_admins (user_id, note)
+select id, 'bootstrap' from auth.users where lower(email) = lower('you@example.com');
+```
+
+Sign in again and a **Platform admin** link appears in the sidebar. Add further admins from
+**/admin/admins** (they must have signed up first). The last admin cannot be removed.
+
+**Suspending a business** pauses its public capture pages, custom domains and
+outbound email. Its data is kept, and its team can still sign in and export. Queued
+emails are held and resume after the suspension is lifted. The owner sees the
+reason you enter.
+
+If a business pays through Stripe, a plan change made in `/admin` lasts only until
+Stripe's next billing event. Change the subscription in Stripe to make it stick.
+
 ## Operations
 
 - **Health**: `GET /api/health` returns booleans only, with no secrets or counts.

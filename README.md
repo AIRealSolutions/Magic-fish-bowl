@@ -40,6 +40,7 @@ touching other apps' tables (including the legacy `public.merchants` /
 - **Campaigns**: marketers draft, owners/managers approve; content is frozen on approval; durable outbox with lease, retry/backoff and per-message results; consent and suppression re-checked at send time; postal address and one-click unsubscribe (RFC 8058) in every email; login-free preference center.
 - **Teams**: owner, manager, marketer, staff, analyst roles enforced in the database. Invites by email. One person can belong to several businesses.
 - **Custom domains** (hosted): add a hostname, get the GoDaddy DNS record, auto-attach to Vercel and verify.
+- **Platform admin** (`/admin`): operators see every business's plan, status, team and counts (never its customer records). They can change plans, suspend or unsuspend businesses, and manage other admins, and every action is audited. See docs/DEPLOYMENT.md.
 - **Billing** (hosted): Stripe Checkout/Portal, signed and de-duplicated webhooks, server-owned plan/status, plan limits enforced in the database.
 
 ## Quick start (local)
