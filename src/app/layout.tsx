@@ -8,7 +8,7 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
-  title: { default: `${appName} — Your AI marketing department`, template: `%s | ${appName}` },
+  title: { default: `${appName} — Your marketing department`, template: `%s | ${appName}` },
   description:
     'Capture the customers who already walk through your door, keep them with permission-based follow-up, and grow. Your business. Your customers. Your data.',
   openGraph: { title: appName, description: 'Your business. Your customers. Your data.', siteName: appName, type: 'website' },

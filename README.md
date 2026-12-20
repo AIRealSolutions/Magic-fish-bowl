@@ -1,6 +1,6 @@
 # MagicFishbowl
 
-**Your AI marketing department for the customers you already have.**
+**Your marketing department for the customers you already have.**
 Your business. Your customers. Your data.
 
 MagicFishbowl is the business-card fishbowl on the counter, reinvented. A business

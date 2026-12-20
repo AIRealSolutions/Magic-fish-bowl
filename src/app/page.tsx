@@ -44,7 +44,7 @@ export default async function HomePage() {
             <Sparkles className="h-4 w-4 text-yellow-300" /> The business-card fishbowl, reinvented
           </div>
           <h1 className="mb-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl">
-            Your AI marketing department
+            Your marketing department
             <span className="block text-yellow-300">for the customers you already have</span>
           </h1>
           <p className="mx-auto mb-10 max-w-2xl text-lg text-brand-100">
